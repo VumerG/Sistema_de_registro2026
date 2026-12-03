@@ -1,1081 +1,257 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RIDER MOTORS | Tienda de motocicletas</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-<style>
-:root {
-    --black: #101010;
-    --dark: #191919;
-    --orange: #ff642d;
-    --white: #ffffff;
-    --gray: #999999;
-    --background: #f4f4f4;
-}
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    font-family: Inter, sans-serif;
-    background: var(--background);
-    color: var(--black);
-}
-
-/* NAVBAR */
-
-header {
-    background: var(--black);
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    border-bottom: 2px solid var(--orange);
-}
-
-.navbar {
-    max-width: 1200px;
-    margin: auto;
-    padding: 18px 22px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-}
-
-.logo {
-    font: 700 29px Oswald, sans-serif;
-    color: white;
-    letter-spacing: 2px;
-}
-
-.logo span {
-    color: var(--orange);
-}
-
-nav {
-    display: flex;
-    gap: 27px;
-}
-
-nav a {
-    text-decoration: none;
-    color: white;
-    font-size: 12px;
-    font-weight: 700;
-    transition: .3s;
-}
-
-nav a:hover {
-    color: var(--orange);
-}
-
-.cart-button {
-    background: var(--orange);
-    color: white;
-    border: none;
-    padding: 12px 17px;
-    font-weight: 800;
-    cursor: pointer;
-}
-
-/* HERO */
-
-.hero {
-    min-height: 590px;
-    background:
-    linear-gradient(90deg,rgba(0,0,0,.94),rgba(0,0,0,.55)),
-    url("https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=1800")
-    center/cover no-repeat;
-
-    display: flex;
-    align-items: center;
-}
-
-.hero-container {
-    max-width: 1200px;
-    width: 100%;
-    margin: auto;
-    padding: 80px 22px;
-}
-
-.hero-label {
-    color: var(--orange);
-    font-size: 13px;
-    letter-spacing: 4px;
-    font-weight: 800;
-    margin-bottom: 20px;
-}
-
-.hero h1 {
-    font: 700 clamp(55px,8vw,95px)/1 Oswald, sans-serif;
-    color: white;
-    margin-bottom: 25px;
-}
-
-.hero h1 span {
-    color: var(--orange);
-}
-
-.hero p {
-    color: #ddd;
-    max-width: 500px;
-    line-height: 1.8;
-    margin-bottom: 30px;
-}
-
-.primary-button {
-    display: inline-block;
-    background: var(--orange);
-    color: white;
-    padding: 16px 25px;
-    text-decoration: none;
-    font-weight: 800;
-    font-size: 13px;
-    transition: .3s;
-}
-
-.primary-button:hover {
-    background: white;
-    color: var(--black);
-}
-
-/* GENERAL */
-
-.container {
-    max-width: 1200px;
-    margin: auto;
-    padding: 80px 22px;
-}
-
-.section-heading {
-    margin-bottom: 35px;
-}
-
-.section-heading span {
-    color: var(--orange);
-}
-
-.section-heading h2 {
-    font: 700 40px Oswald, sans-serif;
-    text-transform: uppercase;
-}
-
-.section-heading p {
-    color: #777;
-    font-size: 14px;
-    margin-top: 8px;
-}
-
-/* FILTROS */
-
-.filters {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-bottom: 30px;
-}
-
-.filters input,
-.filters select {
-    padding: 13px;
-    border: 1px solid #ddd;
-    background: white;
-    font: 14px Inter, sans-serif;
-    min-width: 190px;
-}
-
-/* PRODUCTOS */
-
-.product-grid {
-    display: grid;
-    grid-template-columns: repeat(3,1fr);
-    gap: 25px;
-}
-
-.product {
-    background: white;
-    border: 1px solid #e4e4e4;
-    transition: .3s;
-}
-
-.product:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 12px 30px #00000015;
-}
-
-.product-image {
-    height: 240px;
-    position: relative;
-    overflow: hidden;
-    background: #e9e9e9;
-}
-
-.product-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: .4s;
-}
-
-.product:hover img {
-    transform: scale(1.06);
-}
-
-.product-tag {
-    position: absolute;
-    top: 15px;
-    left: 15px;
-    background: var(--orange);
-    color: white;
-    padding: 7px 11px;
-    font-size: 10px;
-    font-weight: 800;
-}
-
-.product-info {
-    padding: 20px;
-}
-
-.product-info h3 {
-    font: 600 22px Oswald, sans-serif;
-    margin-bottom: 8px;
-}
-
-.product-category {
-    font-size: 12px;
-    color: #888;
-    margin-bottom: 15px;
-}
-
-.specs {
-    display: flex;
-    gap: 15px;
-    flex-wrap: wrap;
-    font-size: 11px;
-    color: #666;
-    padding-bottom: 17px;
-    border-bottom: 1px solid #eee;
-}
-
-.product-bottom {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-top: 17px;
-    gap: 10px;
-}
-
-.price {
-    font-size: 20px;
-    font-weight: 800;
-}
-
-.add-button {
-    background: var(--black);
-    color: white;
-    border: none;
-    padding: 11px 13px;
-    font-weight: 800;
-    cursor: pointer;
-}
-
-.add-button:hover {
-    background: var(--orange);
-}
-
-/* CATEGORÍAS */
-
-.categories {
-    background: var(--black);
-    color: white;
-}
-
-.categories .section-heading p {
-    color: #aaa;
-}
-
-.category-grid {
-    display: grid;
-    grid-template-columns: repeat(4,1fr);
-    gap: 18px;
-}
-
-.category-card {
-    height: 210px;
-    position: relative;
-    overflow: hidden;
-    background: #333;
-}
-
-.category-card img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    opacity: .65;
-    transition: .4s;
-}
-
-.category-card:hover img {
-    transform: scale(1.08);
-    opacity: .9;
-}
-
-.category-card h3 {
-    position: absolute;
-    bottom: 20px;
-    left: 20px;
-    font: 600 25px Oswald, sans-serif;
-    text-transform: uppercase;
-}
-
-/* PROMOCIÓN */
-
-.promo {
-    background:
-    linear-gradient(90deg,#111 20%,rgba(0,0,0,.65)),
-    url("https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=1600")
-    center/cover;
-
-    padding: 75px 25px;
-    color: white;
-}
-
-.promo-content {
-    max-width: 1200px;
-    margin: auto;
-}
-
-.promo h2 {
-    font: 700 48px Oswald, sans-serif;
-    margin-bottom: 15px;
-}
-
-.promo h2 span {
-    color: var(--orange);
-}
-
-.promo p {
-    color: #ddd;
-    max-width: 520px;
-    line-height: 1.8;
-}
-
-/* NOSOTROS */
-
-.about {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 50px;
-    align-items: center;
-}
-
-.about img {
-    width: 100%;
-    height: 350px;
-    object-fit: cover;
-}
-
-.about h2 {
-    font: 700 38px Oswald, sans-serif;
-    margin-bottom: 20px;
-}
-
-.about h2 span {
-    color: var(--orange);
-}
-
-.about p {
-    color: #777;
-    font-size: 14px;
-    line-height: 1.9;
-    margin-bottom: 15px;
-}
-
-/* CONTACTO */
-
-.contact {
-    background: #eaeaea;
-}
-
-.contact-box {
-    max-width: 700px;
-    margin: auto;
-    text-align: center;
-}
-
-.contact-box h2 {
-    font: 700 38px Oswald, sans-serif;
-    margin-bottom: 12px;
-}
-
-.contact-box p {
-    color: #777;
-    margin-bottom: 25px;
-}
-
-.contact-form {
-    display: grid;
-    gap: 13px;
-}
-
-.contact-form input,
-.contact-form textarea {
-    width: 100%;
-    padding: 15px;
-    border: 1px solid #ccc;
-    background: white;
-    font: 14px Inter, sans-serif;
-}
-
-.contact-form textarea {
-    height: 120px;
-    resize: vertical;
-}
-
-.contact-form button {
-    padding: 15px;
-    background: var(--orange);
-    color: white;
-    border: none;
-    font-weight: 800;
-    cursor: pointer;
-}
-
-/* FOOTER */
-
-footer {
-    background: var(--black);
-    color: #999;
-    text-align: center;
-    padding: 35px 20px;
-    font-size: 12px;
-}
-
-footer strong {
-    font: 700 28px Oswald, sans-serif;
-    color: white;
-}
-
-footer span {
-    color: var(--orange);
-}
-
-/* RESPONSIVE */
-
-@media(max-width:850px) {
-    .product-grid {
-        grid-template-columns: repeat(2,1fr);
-    }
-
-    .category-grid {
-        grid-template-columns: repeat(2,1fr);
-    }
-
-    .about {
-        grid-template-columns: 1fr;
-    }
-}
-
-@media(max-width:600px) {
-    .navbar {
-        flex-wrap: wrap;
-    }
-
-    nav {
-        order: 3;
-        width: 100%;
-        justify-content: space-between;
-        gap: 10px;
-    }
-
-    nav a {
-        font-size: 10px;
-    }
-
-    .product-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .hero {
-        min-height: 520px;
-    }
-
-    .hero h1 {
-        font-size: 57px;
-    }
-
-    .section-heading h2 {
-        font-size: 32px;
-    }
-
-    .promo h2 {
-        font-size: 35px;
-    }
-}
-</style>
-</head>
-
-<body>
-
-<!-- NAVBAR -->
-
-<header>
-<div class="navbar">
-
-    <div class="logo">
-        RIDER<span>MOTORS.</span>
-    </div>
-
-    <nav>
-        <a href="#inicio">Inicio</a>
-        <a href="#catalogo">Motocicletas</a>
-        <a href="#categorias">Categorías</a>
-        <a href="#nosotros">Nosotros</a>
-    </nav>
-
-    <button class="cart-button" onclick="showCart()">
-        🛒 CARRITO (<span id="cartCount">0</span>)
-    </button>
-
-</div>
-</header>
-
-<!-- HERO -->
-
-<section class="hero" id="inicio">
-
-<div class="hero-container">
-
-    <div class="hero-label">
-        VIVE LA EXPERIENCIA SOBRE DOS RUEDAS
-    </div>
-
-    <h1>
-        DOMINA<br>
-        EL <span>CAMINO.</span>
-    </h1>
-
-    <p>
-        Descubre nuestra colección de motocicletas.
-        Encuentra el modelo perfecto para recorrer
-        la ciudad, viajar o disfrutar de la velocidad.
-    </p>
-
-    <a href="#catalogo" class="primary-button">
-        EXPLORAR MOTOCICLETAS →
-    </a>
-
-</div>
-</section>
-
-<!-- CATÁLOGO -->
-
-<section class="container" id="catalogo">
-
-    <div class="section-heading">
-        <h2>NUESTRO <span>CATÁLOGO</span></h2>
-        <p>Encuentra la motocicleta ideal para tu estilo.</p>
-    </div>
-
-    <div class="filters">
-
-        <input
-            type="search"
-            id="search"
-            placeholder="Buscar motocicleta..."
-            oninput="filterProducts()"
-        >
-
-        <select id="category" onchange="filterProducts()">
-            <option value="todos">Todas las categorías</option>
-            <option value="Deportiva">Deportivas</option>
-            <option value="Naked">Naked</option>
-            <option value="Touring">Touring</option>
-            <option value="Doble propósito">Doble propósito</option>
-        </select>
-
-    </div>
-
-    <div class="product-grid" id="productGrid">
-
-        <!-- MOTO 1 -->
-
-        <article class="product"
-        data-name="Yamaha R3"
-        data-category="Deportiva">
-
-            <div class="product-image">
-                <img src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=700"
-                alt="Motocicleta deportiva">
-
-                <span class="product-tag">DESTACADA</span>
-            </div>
-
-            <div class="product-info">
-
-                <h3>Yamaha R3</h3>
-
-                <p class="product-category">Deportiva</p>
-
-                <div class="specs">
-                    <span>⚙️ 321 CC</span>
-                    <span>🏍️ Deportiva</span>
-                </div>
-
-                <div class="product-bottom">
-                    <span class="price">$145,000</span>
-
-                    <button class="add-button"
-                    onclick="addCart('Yamaha R3',145000)">
-                        AGREGAR +
-                    </button>
-                </div>
-
-            </div>
-        </article>
-
-        <!-- MOTO 2 -->
-
-        <article class="product"
-        data-name="Kawasaki Z400"
-        data-category="Naked">
-
-            <div class="product-image">
-                <img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=700"
-                alt="Motocicleta naked">
-            </div>
-
-            <div class="product-info">
-
-                <h3>Kawasaki Z400</h3>
-
-                <p class="product-category">Naked</p>
-
-                <div class="specs">
-                    <span>⚙️ 399 CC</span>
-                    <span>🏍️ Naked</span>
-                </div>
-
-                <div class="product-bottom">
-                    <span class="price">$135,000</span>
-
-                    <button class="add-button"
-                    onclick="addCart('Kawasaki Z400',135000)">
-                        AGREGAR +
-                    </button>
-                </div>
-
-            </div>
-        </article>
-
-        <!-- MOTO 3 -->
-
-        <article class="product"
-        data-name="BMW GS"
-        data-category="Doble propósito">
-
-            <div class="product-image">
-                <img src="https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?w=700"
-                alt="Motocicleta de aventura">
-            </div>
-
-            <div class="product-info">
-
-                <h3>BMW GS</h3>
-
-                <p class="product-category">Doble propósito</p>
-
-                <div class="specs">
-                    <span>⚙️ 850 CC</span>
-                    <span>🏍️ Adventure</span>
-                </div>
-
-                <div class="product-bottom">
-                    <span class="price">$285,000</span>
-
-                    <button class="add-button"
-                    onclick="addCart('BMW GS',285000)">
-                        AGREGAR +
-                    </button>
-                </div>
-
-            </div>
-        </article>
-
-        <!-- MOTO 4 -->
-
-        <article class="product"
-        data-name="Honda CBR"
-        data-category="Deportiva">
-
-            <div class="product-image">
-                <img src="https://images.unsplash.com/photo-1449426468159-d96dbf08f19f?w=700"
-                alt="Motocicleta deportiva Honda">
-            </div>
-
-            <div class="product-info">
-
-                <h3>Honda CBR</h3>
-
-                <p class="product-category">Deportiva</p>
-
-                <div class="specs">
-                    <span>⚙️ 500 CC</span>
-                    <span>🏍️ Deportiva</span>
-                </div>
-
-                <div class="product-bottom">
-                    <span class="price">$165,000</span>
-
-                    <button class="add-button"
-                    onclick="addCart('Honda CBR',165000)">
-                        AGREGAR +
-                    </button>
-                </div>
-
-            </div>
-        </article>
-
-        <!-- MOTO 5 -->
-
-        <article class="product"
-        data-name="Royal Enfield Classic"
-        data-category="Touring">
-
-            <div class="product-image">
-                <img src="https://images.unsplash.com/photo-1558981285-6f0c94958bb6?w=700"
-                alt="Motocicleta clásica">
-            </div>
-
-            <div class="product-info">
-
-                <h3>Royal Enfield Classic</h3>
-
-                <p class="product-category">Touring</p>
-
-                <div class="specs">
-                    <span>⚙️ 350 CC</span>
-                    <span>🏍️ Clásica</span>
-                </div>
-
-                <div class="product-bottom">
-                    <span class="price">$95,000</span>
-
-                    <button class="add-button"
-                    onclick="addCart('Royal Enfield Classic',95000)">
-                        AGREGAR +
-                    </button>
-                </div>
-
-            </div>
-        </article>
-
-        <!-- MOTO 6 -->
-
-        <article class="product"
-        data-name="KTM Adventure"
-        data-category="Doble propósito">
-
-            <div class="product-image">
-                <img src="https://images.unsplash.com/photo-1558980394-0c5d1e4a1e9c?w=700"
-                alt="Motocicleta adventure">
-            </div>
-
-            <div class="product-info">
-
-                <h3>KTM Adventure</h3>
-
-                <p class="product-category">Doble propósito</p>
-
-                <div class="specs">
-                    <span>⚙️ 390 CC</span>
-                    <span>🏍️ Adventure</span>
-                </div>
-
-                <div class="product-bottom">
-                    <span class="price">$125,000</span>
-
-                    <button class="add-button"
-                    onclick="addCart('KTM Adventure',125000)">
-                        AGREGAR +
-                    </button>
-                </div>
-
-            </div>
-        </article>
-
-    </div>
-
-</section>
-
-<!-- CATEGORÍAS -->
-
-<section class="categories" id="categorias">
-
-<div class="container">
-
-    <div class="section-heading">
-        <h2>ENCUENTRA TU <span>ESTILO</span></h2>
-        <p>Explora diferentes tipos de motocicletas.</p>
-    </div>
-
-    <div class="category-grid">
-
-        <div class="category-card">
-            <img src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=600" alt="Deportivas">
-            <h3>Deportivas</h3>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Módulo Motos — Sistema de Registro 2026</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/portal.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/">
+          <span>🚀 Sistema de Registro</span>
+          <span class="brand-badge" style="background: var(--color-motos);">motos</span>
+        </a>
+
+        <nav class="site-nav">
+          <a class="nav-link" href="/">🏠 Inicio</a>
+          <a class="nav-link" href="/diseno">📋 Tablero de Diseños</a>
+          <a class="nav-link" href="/registro">🎓 Registro</a>
+          <a class="nav-link active" href="/motos">🏍️ Motos</a>
+          <a class="nav-link" href="/plastiqueria">🧪 Plastiquería</a>
+          <a class="nav-link" href="/redes">🌐 Redes</a>
+          <a class="nav-link" href="/comics">📚 Cómics</a>
+        </nav>
+
+        <div class="status-chip">
+          <span class="status-dot"></span>
+          <span>Turso libSQL</span>
         </div>
+      </div>
+    </header>
 
-        <div class="category-card">
-            <img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=600" alt="Naked">
-            <h3>Naked</h3>
+    <main class="container">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;">
+        <div>
+          <h1 style="font-size: 2rem; font-weight: 800;">🏍️ Catálogo y Control de Motocicletas</h1>
+          <p style="color: var(--text-muted);">
+            Módulo desarrollado por <strong>Jefte</strong> (Rama: <code>motos</code>). Almacenamiento en <code>records</code> con <code>JSONB</code>.
+          </p>
         </div>
-
-        <div class="category-card">
-            <img src="https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?w=600" alt="Adventure">
-            <h3>Adventure</h3>
-        </div>
-
-        <div class="category-card">
-            <img src="https://images.unsplash.com/photo-1558981285-6f0c94958bb6?w=600" alt="Touring">
-            <h3>Touring</h3>
-        </div>
-
-    </div>
-
-</div>
-</section>
-
-<!-- PROMOCIÓN -->
-
-<section class="promo" id="ofertas">
-
-<div class="promo-content">
-
-    <h2>
-        TU PRÓXIMA<br>
-        <span>MOTOCICLETA TE ESPERA.</span>
-    </h2>
-
-    <p>
-        Descubre nuevos modelos y encuentra
-        una motocicleta que se adapte a tus
-        necesidades y estilo de conducción.
-    </p>
-
-    <br>
-
-    <a href="#catalogo" class="primary-button">
-        VER CATÁLOGO
-    </a>
-
-</div>
-</section>
-
-<!-- NOSOTROS -->
-
-<section class="container about" id="nosotros">
-
-    <div>
-        <img src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=900"
-        alt="Motocicleta en exhibición">
-    </div>
-
-    <div>
-
-        <h2>
-            MÁS QUE MOTOS,<br>
-            <span>UNA EXPERIENCIA.</span>
-        </h2>
-
-        <p>
-            RIDER MOTORS es una propuesta de tienda
-            especializada en la venta de motocicletas
-            para diferentes estilos y necesidades.
-        </p>
-
-        <p>
-            Nuestro objetivo es ofrecer un catálogo
-            variado, donde cada cliente pueda encontrar
-            una motocicleta que se adapte a sus
-            preferencias y presupuesto.
-        </p>
-
-        <p>
-            Desde modelos urbanos hasta motocicletas
-            deportivas y de aventura.
-        </p>
-
-    </div>
-
-</section>
-
-<!-- CONTACTO -->
-
-<section class="contact" id="contacto">
-
-<div class="container contact-box">
-
-    <h2>CONTÁCTANOS</h2>
-
-    <p>
-        ¿Buscas una motocicleta?
-        Escríbenos para solicitar información.
-    </p>
-
-    <form class="contact-form" id="contactForm">
-
-        <input
-            type="text"
-            placeholder="Nombre completo"
-            required
-        >
-
-        <input
-            type="email"
-            placeholder="Correo electrónico"
-            required
-        >
-
-        <input
-            type="text"
-            placeholder="Motocicleta de interés"
-            required
-        >
-
-        <textarea
-            placeholder="Escribe tu mensaje..."
-            required
-        ></textarea>
-
-        <button type="submit">
-            ENVIAR MENSAJE
+        <button class="btn btn-primary" id="btn-nuevo" style="background: var(--color-motos);">
+          ➕ Nueva Motocicleta
         </button>
+      </div>
 
-    </form>
+      <div style="display: flex; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap;">
+        <input type="text" id="filtro-busqueda" class="form-control" style="max-width: 380px;" placeholder="🔍 Buscar por marca, modelo o placa..." />
+        <button class="btn btn-secondary" id="btn-recargar">🔄 Recargar</button>
+      </div>
 
-</div>
-</section>
+      <div class="data-table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Placa / VIN</th>
+              <th>Marca y Modelo</th>
+              <th>Año</th>
+              <th>Color</th>
+              <th>Propietario</th>
+              <th>Kilometraje</th>
+              <th>Estatus</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-cuerpo">
+            <tr>
+              <td colspan="8" style="text-align: center; color: var(--text-dim); padding: 2rem;">Cargando motocicletas desde Turso...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
-<!-- FOOTER -->
+      <!-- Modal para Registrar Moto -->
+      <dialog id="modal-nuevo">
+        <h2 style="margin-bottom: 1rem; font-size: 1.25rem;">🏍️ Registrar Nueva Motocicleta</h2>
+        <form id="form-nuevo">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+              <label class="form-label" for="marca">Marca</label>
+              <input class="form-control" id="marca" required placeholder="Ej. Honda, Yamaha, Kawasaki" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="modelo">Modelo</label>
+              <input class="form-control" id="modelo" required placeholder="Ej. CB190R, MT-07, Ninja 400" />
+            </div>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+              <label class="form-label" for="anio">Año</label>
+              <input class="form-control" id="anio" type="number" value="2024" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="placa">Placa</label>
+              <input class="form-control" id="placa" required placeholder="ABC-123-X" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="color">Color</label>
+              <input class="form-control" id="color" value="Rojo" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="vin">Número VIN</label>
+            <input class="form-control" id="vin" required placeholder="3GSCL33P98S123456" />
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+              <label class="form-label" for="propietario">Nombre del Propietario</label>
+              <input class="form-control" id="propietario" required placeholder="Carlos Ramírez" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="km">Kilometraje</label>
+              <input class="form-control" id="km" type="number" value="4500" required />
+            </div>
+          </div>
+          <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem;">
+            <button class="btn btn-secondary" type="button" id="btn-cerrar-modal">Cancelar</button>
+            <button class="btn btn-primary" type="submit" style="background: var(--color-motos);">Guardar en Turso</button>
+          </div>
+        </form>
+      </dialog>
 
-<footer>
+      <!-- Modal Visor JSON -->
+      <dialog id="modal-json">
+        <h2 style="margin-bottom: 0.75rem; font-size: 1.15rem;">📄 Contenido JSONB de la Moto</h2>
+        <pre class="json-view" id="json-preview"></pre>
+        <div style="display: flex; justify-content: flex-end; margin-top: 1rem;">
+          <button class="btn btn-secondary" id="btn-cerrar-json">Cerrar</button>
+        </div>
+      </dialog>
+    </main>
 
-    <strong>RIDER<span>MOTORS.</span></strong>
+    <footer class="site-footer">
+      <p>Sistema de Registro 2026 · Módulo Motos (Jefte)</p>
+    </footer>
 
-    <p>La pasión por las dos ruedas comienza aquí.</p>
+    <script>
+      let registros = [];
+      const tbody = document.getElementById("tabla-cuerpo");
+      const modalNuevo = document.getElementById("modal-nuevo");
+      const modalJson = document.getElementById("modal-json");
+      const jsonPreview = document.getElementById("json-preview");
 
-    <br>
+      async function cargarRegistros() {
+        try {
+          const res = await fetch("/api/motos");
+          const data = await res.json();
+          registros = data.datos || [];
+          renderizar();
+        } catch {
+          tbody.innerHTML = `<tr><td colspan="8" style="text-align: center; color: #ef4444; padding: 2rem;">Error al cargar datos desde Turso</td></tr>`;
+        }
+      }
 
-    <p>© 2026 RIDER MOTORS. Sitio de demostración.</p>
+      function renderizar() {
+        const q = document.getElementById("filtro-busqueda").value.toLowerCase();
+        const filtrados = registros.filter(r => {
+          const c = r.content || {};
+          return (c.marca || "").toLowerCase().includes(q) ||
+                 (c.modelo || "").toLowerCase().includes(q) ||
+                 (c.placa || "").toLowerCase().includes(q);
+        });
 
-</footer>
+        if (filtrados.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="8" style="text-align: center; color: var(--text-dim); padding: 2rem;">No hay motocicletas registradas en Turso. ¡Registra la primera!</td></tr>`;
+          return;
+        }
 
-<script>
+        tbody.innerHTML = filtrados.map(r => {
+          const c = r.content || {};
+          return `
+            <tr>
+              <td><strong>${c.placa || "—"}</strong><br><small style="color: var(--text-dim);">${c.vin || r.id.slice(0,8)}</small></td>
+              <td>${c.marca || ""} ${c.modelo || ""}</td>
+              <td>${c.anio || "—"}</td>
+              <td>${c.color || "—"}</td>
+              <td>${c.propietario?.nombre || c.propietario || "—"}</td>
+              <td><span style="color: #fb923c; font-weight: 600;">${(c.servicio?.kilometraje || c.kilometraje || 0).toLocaleString()} km</span></td>
+              <td><span style="padding: 0.2rem 0.5rem; border-radius: 4px; background: rgba(249,115,22,0.2); color: #fed7aa; font-size: 0.8rem;">Activa</span></td>
+              <td>
+                <button class="btn btn-secondary" style="padding: 0.3rem 0.6rem; font-size: 0.8rem;" onclick="verJson('${r.id}')">JSON</button>
+                <button class="btn btn-danger" style="padding: 0.3rem 0.6rem; font-size: 0.8rem;" onclick="eliminar('${r.id}')">Eliminar</button>
+              </td>
+            </tr>
+          `;
+        }).join("");
+      }
 
-// CARRITO
+      window.verJson = (id) => {
+        const reg = registros.find(r => r.id === id);
+        if (reg) {
+          jsonPreview.textContent = JSON.stringify(reg, null, 2);
+          modalJson.showModal();
+        }
+      };
 
-let cart = [];
+      window.eliminar = async (id) => {
+        if (!confirm("¿Seguro que deseas eliminar esta motocicleta?")) return;
+        try {
+          await fetch(`/api/motos/${id}`, { method: "DELETE" });
+          cargarRegistros();
+        } catch {
+          alert("Error al eliminar");
+        }
+      };
 
-function addCart(name, price) {
+      document.getElementById("btn-nuevo").onclick = () => modalNuevo.showModal();
+      document.getElementById("btn-cerrar-modal").onclick = () => modalNuevo.close();
+      document.getElementById("btn-cerrar-json").onclick = () => modalJson.close();
+      document.getElementById("btn-recargar").onclick = cargarRegistros;
+      document.getElementById("filtro-busqueda").oninput = renderizar;
 
-    cart.push({
-        name: name,
-        price: price
-    });
+      document.getElementById("form-nuevo").onsubmit = async (e) => {
+        e.preventDefault();
+        const payload = {
+          marca: document.getElementById("marca").value.trim(),
+          modelo: document.getElementById("modelo").value.trim(),
+          anio: Number(document.getElementById("anio").value),
+          placa: document.getElementById("placa").value.trim().toUpperCase(),
+          vin: document.getElementById("vin").value.trim().toUpperCase(),
+          color: document.getElementById("color").value.trim(),
+          propietario: {
+            nombre: document.getElementById("propietario").value.trim(),
+            telefono: "3312345678"
+          },
+          servicio: {
+            kilometraje: Number(document.getElementById("km").value),
+            ultimoServicio: new Date().toISOString().split("T")[0]
+          },
+          activa: true,
+          etiquetas: ["particular"]
+        };
 
-    document.getElementById("cartCount").textContent = cart.length;
+        try {
+          const res = await fetch("/api/motos", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          const data = await res.json();
+          if (data.ok) {
+            modalNuevo.close();
+            document.getElementById("form-nuevo").reset();
+            cargarRegistros();
+          } else {
+            alert(data.error || "Error al registrar");
+          }
+        } catch {
+          alert("Error de conexión");
+        }
+      };
 
-    alert(name + " fue agregado al carrito.");
-}
-
-// MOSTRAR CARRITO
-
-function showCart() {
-
-    if (cart.length === 0) {
-        alert("Tu carrito está vacío.");
-        return;
-    }
-
-    let total = cart.reduce(
-        (sum, product) => sum + product.price,
-        0
-    );
-
-    let products = cart.map(product =>
-        product.name + " - $" +
-        product.price.toLocaleString("es-MX") + " MXN"
-    ).join("\n");
-
-    alert(
-        "TU CARRITO\n\n" +
-        products +
-        "\n\nTOTAL: $" +
-        total.toLocaleString("es-MX") +
-        " MXN\n\nEsta tienda es una demostración."
-    );
-}
-
-// BUSCADOR Y FILTROS
-
-function filterProducts() {
-
-    let search = document
-        .getElementById("search")
-        .value.toLowerCase();
-
-    let category = document
-        .getElementById("category")
-        .value;
-
-    document.querySelectorAll(".product").forEach(product => {
-
-        let name = product.dataset.name.toLowerCase();
-
-        let categoryMatch =
-            category === "todos" ||
-            product.dataset.category === category;
-
-        let searchMatch = name.includes(search);
-
-        product.style.display =
-            categoryMatch && searchMatch ? "block" : "none";
-
-    });
-
-}
-
-// FORMULARIO
-
-document.getElementById("contactForm")
-.addEventListener("submit", function(event) {
-
-    event.preventDefault();
-
-    alert(
-        "¡Gracias por contactar a RIDER MOTORS!\n\n" +
-        "Tu información fue validada correctamente. " +
-        "Esta demostración todavía no envía los datos a un servidor."
-    );
-
-    this.reset();
-
-});
-
-</script>
-
-</body>
+      cargarRegistros();
+    </script>
+  </body>
 </html>
