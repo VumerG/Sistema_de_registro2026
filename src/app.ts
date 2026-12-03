@@ -12,6 +12,7 @@ import { AppError } from "./core/app-error.js";
 import { createModuleRouter } from "./core/create-module-router.js";
 import { getDbClient } from "./db/client.js";
 import { registroRouter } from "./modules/registro/routes.js";
+import { plastiqueriaRouter } from "./modules/plastiqueria/routes.js";
 import {
   AREAS,
   ESTADOS,
@@ -128,7 +129,7 @@ export function crearApp({
   // APIs REST para cada módulo (todos usan ModuleRepository)
   app.use("/api/registro", registroRouter);
   app.use("/api/motos", createModuleRouter("motos", "Jefte"));
-  app.use("/api/plastiqueria", createModuleRouter("plastiqueria", "Edwin"));
+  app.use("/api/plastiqueria", plastiqueriaRouter);
   app.use("/api/redes", createModuleRouter("redes", "Esteban"));
   app.use("/api/comics", createModuleRouter("comics", "Elian"));
 
