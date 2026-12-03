@@ -14,7 +14,7 @@ Ubica tu nombre en esta tabla para saber tu rama, tu carpeta y tu temática asig
 | :--- | :--- | :--- | :--- | :--- |
 | **Vumer Gallardo** | Líder | `registro` | `/src/modules/registro/` | **Módulo Base / Ejemplo:** Expedientes escolares y registros académicos con datos anidados. |
 | **Jefte** | Desarrollador | `motos` | `/src/modules/motos/` | **Motos:** Registro de motocicletas, VIN, placas, especificaciones, propietarios, mantenimientos y refacciones. |
-| **Vumer Gallardo** | Desarrollador | `plastiqueria` | `/src/modules/plastiqueria/` | **Plastiquería:** Catálogo de productos plásticos, materias primas (polímeros/resinas), lotes de producción y pedidos. |
+| **Edwin** | Desarrollador | `plastiqueria` | `/src/modules/plastiqueria/` | **Plastiquería:** Catálogo de productos plásticos, materias primas (polímeros/resinas), lotes de producción y pedidos. |
 | **Esteban** | Desarrollador | `redes` | `/src/modules/redes/` | **Redes:** Inventario de dispositivos (switches, routers, APs, servidores), IPs, VLANs, topología e incidencias. |
 | **Elian** | Desarrollador | `comics` | `/src/modules/comics/` | **Cómics:** Catálogo de cómics, editoriales, volúmenes, números, autores, condición física, colecciones y compras. |
 
